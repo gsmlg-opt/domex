@@ -46,7 +46,7 @@ domex/
 ### Prerequisites
 
 - Elixir 1.18+
-- Erlang/OTP 27+
+- Erlang/OTP 28+
 
 ### Setup and Running
 
@@ -141,11 +141,10 @@ mix precommit
 The standalone sensor has its own checks; run `mix precommit` from
 `sensors/domex_sensor` as well.
 
-<!-- TODO(upstream): duskmoon-dev/duskmoon-bundler#9 -->
-Web asset generation on GNU Linux with glibc older than 2.43 is currently blocked
-by the published DuskMoon Vize 10.0.5 native artifact
-([upstream issue](https://github.com/duskmoon-dev/duskmoon-bundler/issues/9)).
-The sensor release and both projects' `mix precommit` checks run independently
-of that asset build. Resume asset verification after a compatible upstream
-artifact is published and the dependency is updated.
+The DuskMoon Vize 10.1.15 Linux ARM64 binary requires glibc 2.43.
+Upstream specifies Ubuntu 26.04 as its supported native build environment
+([platform decision](https://github.com/duskmoon-dev/duskmoon-bundler/issues/9#issuecomment-6396025627)).
+Use a compatible build host or container for `mix assets.build` and
+`MIX_ENV=prod mix assets.deploy`. The sensor release and both projects'
+`mix precommit` checks run independently of that asset build.
 

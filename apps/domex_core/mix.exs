@@ -26,7 +26,7 @@ defmodule DomexCore.MixProject do
     [
       {:domex_protocol, in_umbrella: true},
       {:phoenix_pubsub, "~> 2.1"},
-      {:mqttx, "~> 0.12.0"},
+      {:mqttx, "~> 0.13.0"},
       {:thousand_island, "~> 1.4"},
       {:tortoise311, "~> 0.12.1"}
     ]
