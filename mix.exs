@@ -8,6 +8,16 @@ defmodule Domex.Umbrella.MixProject do
       start_permanent: Mix.env() == :prod,
       deps: deps(),
       aliases: aliases(),
+      releases: [
+        domex: [
+          applications: [
+            domex_protocol: :permanent,
+            domex_core: :permanent,
+            domex_web: :permanent
+          ],
+          steps: [:assemble, &remove_runtime_data/1, :tar]
+        ]
+      ],
       listeners: [Phoenix.CodeReloader]
     ]
   end
@@ -23,6 +33,17 @@ defmodule Domex.Umbrella.MixProject do
       # Apply the existing Gaoxy adapter override across all umbrella dependencies.
       {:websock_adapter, "~> 0.13", hex: :gaoxy_websock_adapter, override: true}
     ]
+  end
+
+  defp remove_runtime_data(release) do
+    version = release.applications.domex_core[:vsn]
+
+    # Device credentials belong to the running installation, never the release artifact.
+    release.path
+    |> Path.join("lib/domex_core-#{version}/priv/data")
+    |> File.rm_rf!()
+
+    release
   end
 
   defp aliases do

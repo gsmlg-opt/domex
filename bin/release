@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+CDPATH= cd -P -- "$(dirname -- "$0")/.."
+case "${1:-}" in
+  domex) ;;
+  domex_sensor) cd sensors/domex_sensor ;;
+  *) printf 'Usage: %s {domex|domex_sensor} [mix release options]\n' "$0" >&2; exit 64 ;;
+esac
+
+export MIX_ENV="${MIX_ENV:-prod}"
+exec mix release "$@"

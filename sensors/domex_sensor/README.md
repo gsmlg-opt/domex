@@ -1,9 +1,8 @@
 # Domex Sensor
 
-A standalone OTP application for macOS and Linux system monitoring. It lives
-outside the hub's umbrella so it can be built and deployed independently. The
-only shared application is `domex_protocol`, a local path dependency containing
-the MQTT message contract; Phoenix and `domex_core` are not part of the release.
+A standalone Mix project for macOS and Linux system monitoring. Its `mix.exs`,
+`mix.lock`, `config/` and `_build/` belong to the sensor. A local path dependency
+on `../../apps/domex_protocol` supplies the shared MQTT message contract.
 
 ## Collectors
 
@@ -31,14 +30,14 @@ DOMEX_MQTT_HOST=domex.local DOMEX_SENSOR_ID=desk-mac mix run --no-halt
 ```
 
 Use a stable, unique sensor ID for each device. The default is derived from the
-hostname. Start the hub from the repository root:
+hostname. Start the hub from the repository root in a separate terminal:
 
 ```sh
 mix phx.server
 ```
 
 The hub starts its embedded MqttX broker on port 1883. Replace `domex.local`
-with the hub's hostname or LAN IP; use `localhost` when running both projects
+with the hub's hostname or LAN IP; use `localhost` when running both applications
 on the same machine. No separate broker is needed. Set `DOMEX_MQTT_PORT` and
 `DOMEX_MQTT_PREFIX` identically on the hub and sensors if changing the defaults.
 
@@ -82,26 +81,43 @@ Linux architecture/libc combination you deploy. This does not cross-compile
 Erlang or the macOS probe.
 
 ```sh
+# From sensors/domex_sensor
 mix deps.get --only prod
 MIX_ENV=prod mix release domex_sensor
 ```
+
+After installing dependencies, `./bin/release domex_sensor` from the repository
+root runs the same build in this project.
 
 On macOS, the build machine needs Xcode Command Line Tools (`cc`). The release
 step builds the correct Mach-O probe and includes it under the application's
 `priv/native/bin` directory. Deployed devices need neither a C compiler nor
 Elixir. Linux uses procfs and needs no native probe compilation.
 
-Copy `_build/prod/rel/domex_sensor` to the device, then run:
+The build creates `_build/prod/rel/domex_sensor` and a deployable archive at
+`_build/prod/domex_sensor-0.1.0.tar.gz`, both relative to `sensors/domex_sensor`.
+Copy the archive to the device and extract it into the installation directory:
+
+```sh
+mkdir -p /opt/domex_sensor
+tar -xzf domex_sensor-0.1.0.tar.gz -C /opt/domex_sensor
+cd /opt/domex_sensor
+```
+
+Choose an installation directory writable by your user, or create it with the
+appropriate administrator permissions. You can also copy the unpacked release
+directory directly. Start the sensor from its installation directory:
 
 ```sh
 DOMEX_MQTT_HOST=domex.local DOMEX_SENSOR_ID=desk-mac ./bin/domex_sensor start
 ```
 
 The release bundles ERTS, needs compatible OS libraries such as OpenSSL, and has
-its own runtime configuration. It does not require `SECRET_KEY_BASE`, web assets,
-the source checkout, or a running hub to collect readings. Erlang distribution
-is disabled by default. On broker loss, only the newest snapshot is retained for
-reconnection rather than queuing a telemetry backlog.
+its own runtime configuration from `config/runtime.exs`. It does not
+require `SECRET_KEY_BASE`, web assets, the source checkout, or a running hub to
+collect readings. Erlang distribution is disabled by default. On broker loss,
+only the newest snapshot is retained for reconnection rather than queuing a
+telemetry backlog.
 
 For Linux, adapt `deploy/domex-sensor.service`, install the release at
 `/opt/domex_sensor`, create the `domex-sensor` service user, and put runtime
@@ -129,10 +145,11 @@ Use broker authentication and topic ACLs to control which devices may publish.
 ## Verification
 
 ```sh
+# From sensors/domex_sensor
 mix precommit
 ```
 
 Tests cover macOS metric semantics and platform selection, Linux procfs parsing,
 port framing/restarts, bounded histories, configuration validation, publishing
 while disconnected, graceful availability, and a real TCP MQTT reconnect.
-The umbrella's tests and `mix precommit` run separately from this project's tests.
+Run `mix test` from this directory to execute the sensor suite on its own.

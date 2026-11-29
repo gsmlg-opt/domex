@@ -1,4 +1,4 @@
 [
   inputs: ["mix.exs", "config/*.exs"],
-  subdirectories: ["apps/*", "sensors/*"]
+  subdirectories: ["apps/*"]
 ]

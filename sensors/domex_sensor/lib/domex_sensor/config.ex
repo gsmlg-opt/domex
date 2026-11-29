@@ -3,7 +3,7 @@ defmodule DomexSensor.Config do
 
   alias Domex.Protocol.Sensor
 
-  def from_env(env) do
+  def from_env(env \\ System.get_env()) do
     {:ok, hostname} = :inet.gethostname()
     hostname = to_string(hostname)
     default_id = hostname |> String.replace(~r/[^a-zA-Z0-9_.-]/, "-") |> String.slice(0, 120)

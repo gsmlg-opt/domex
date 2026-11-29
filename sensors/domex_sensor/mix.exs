@@ -11,7 +11,7 @@ defmodule DomexSensor.MixProject do
       aliases: [
         precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]
       ],
-      releases: [domex_sensor: [steps: [&build_probe/1, :assemble]]]
+      releases: [domex_sensor: [steps: [&build_probe/1, :assemble, :tar]]]
     ]
   end
 

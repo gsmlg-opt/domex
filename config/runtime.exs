@@ -45,6 +45,9 @@ config :domex_web, DomexWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4066"))]
 
 if config_env() == :prod do
+  data_dir = System.get_env("DOMEX_DATA_DIR") || Path.join(System.user_home!(), ".domex")
+  config :domex_core, :config_store_file, Path.join(data_dir, "devices.dets")
+
   secret_key_base =
     System.get_env("SECRET_KEY_BASE") ||
       raise """

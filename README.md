@@ -4,9 +4,12 @@ Domex is a local smart home management and control platform built with Elixir/OT
 
 ---
 
-## Architecture (Umbrella Structure)
+## Architecture
 
-Domex is organized as an Elixir umbrella project consisting of three decoupled applications, with a separately released sensor project under `sensors/domex_sensor`:
+This repository contains two independently built and deployed applications. The
+hub is a Phoenix umbrella at the repository root. The sensor is a separate Mix
+project in `sensors/domex_sensor`. Each owns its configuration, lockfile, build
+directory and OTP release. Both use the MQTT message contract in `domex_protocol`.
 
 ```text
 domex/
@@ -73,9 +76,65 @@ domex/
 
 ---
 
+## OTP releases
+
+`bin/release` runs `mix release` in the selected project with `MIX_ENV=prod` by
+default. Each project writes its archive under its own `_build/prod/` directory.
+
+| Release | Mix project | Build from the repository root |
+| --- | --- | --- |
+| Hub | `.` | `./bin/release domex` |
+| Sensor | `sensors/domex_sensor` | `./bin/release domex_sensor` |
+
+Build the hub from the repository root on a host compatible with the target OS
+and architecture. On GNU/Linux ARM64, use Ubuntu 26.04 or another build
+environment with glibc 2.43 or newer.
+
+```sh
+export MIX_ENV=prod
+mix deps.get --only prod
+mix assets.setup
+mix assets.deploy
+./bin/release domex
+```
+
+This bundles `domex_protocol`, `domex_core`, `domex_web` and the Erlang runtime
+in `_build/prod/rel/domex`, and creates `_build/prod/domex-0.1.0.tar.gz`.
+The target does not need Elixir, Erlang, Mix or the project source installed.
+Generate a secret once with `mix phx.gen.secret` and provide it when starting
+the release:
+
+```sh
+export SECRET_KEY_BASE='<generated secret>'
+export PHX_HOST=domex.example.com
+export DOMEX_DATA_DIR=/var/lib/domex
+_build/prod/rel/domex/bin/server
+```
+
+After extracting the archive on the target, run `bin/server` from the extracted
+release. It enables the Phoenix server. The release also starts Hologram in
+production mode. `PHX_SERVER=true bin/domex start` is equivalent.
+`PORT` defaults to `4066`. Production expects a TLS reverse proxy forwarding
+`X-Forwarded-Proto: https`; the public URL uses HTTPS port 443.
+
+Set `DOMEX_DATA_DIR` to a writable absolute path outside the release directory.
+It defaults to `~/.domex`.
+Device configuration is stored there as `devices.dets` and survives replacing
+the release. Existing development data under `apps/domex_core/priv/data` is
+excluded from release artifacts. To migrate an existing installation, stop it
+and copy its `devices.dets` into `DOMEX_DATA_DIR` before starting the release.
+Keep this directory private because it contains device credentials. The MQTT
+environment variables documented below also apply to the release.
+
+For a running release, use `bin/domex remote` for IEx and `bin/domex stop` for a
+graceful shutdown. A foreground process started with `bin/server` also shuts
+down gracefully on SIGTERM.
+
+---
+
 ## System Sensors
 
-The standalone [sensor project](sensors/domex_sensor/README.md) runs on macOS
+The standalone [sensor app](sensors/domex_sensor/README.md) runs on macOS
 (Apple Silicon and Intel) and Linux. It shares only the pure protocol app with
 the hub and does not include Phoenix in its release.
 
@@ -87,7 +146,7 @@ Domex, point sensors at the hub's hostname or LAN IP, then open
 # From the repository root
 mix phx.server
 
-# From sensors/domex_sensor
+# From sensors/domex_sensor in a separate terminal
 mix deps.get
 DOMEX_MQTT_HOST=domex.local DOMEX_SENSOR_ID=desk-mac mix run --no-halt
 ```
@@ -122,9 +181,16 @@ cleaning up a connection rejected before the TLS handshake completed. TCP and
 TLS connections with a CA-signed server certificate both passed end-to-end
 sensor checks; the failed-handshake cleanup remains an upstream limitation.
 
-Build an independent device release from `sensors/domex_sensor` with
-`MIX_ENV=prod mix release domex_sensor`. See the sensor README for configuration
-and macOS launchd / Linux systemd deployment templates.
+To build the device release from the repository root, install the sensor's
+dependencies and select its project:
+
+```sh
+(cd sensors/domex_sensor && mix deps.get --only prod)
+./bin/release domex_sensor
+```
+
+This produces `sensors/domex_sensor/_build/prod/domex_sensor-0.1.0.tar.gz`.
+The [sensor README](sensors/domex_sensor/README.md) covers startup and service installation.
 
 ## Code Quality & Testing
 
@@ -138,8 +204,7 @@ Run precommit verification (formatting, unused deps check, compilation with warn
 mix precommit
 ```
 
-The standalone sensor has its own checks; run `mix precommit` from
-`sensors/domex_sensor` as well.
+Run the sensor's own suite and checks separately with `(cd sensors/domex_sensor && mix precommit)`.
 
 The DuskMoon Vize 10.1.15 Linux ARM64 binary requires glibc 2.43.
 Upstream specifies Ubuntu 26.04 as its supported native build environment

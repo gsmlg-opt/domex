@@ -55,7 +55,7 @@ defmodule Domex.ConfigStore do
   def init(opts) do
     file_path =
       Keyword.get(opts, :file_path) ||
-        Application.get_env(:domex, :config_store_file) ||
+        Application.get_env(:domex_core, :config_store_file) ||
         default_dets_file()
 
     dir = Path.dirname(file_path)
