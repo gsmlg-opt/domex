@@ -25,10 +25,10 @@ defmodule DomexCore.MixProject do
   defp deps do
     [
       {:domex_protocol, in_umbrella: true},
-      {:phoenix_pubsub, "~> 2.1"},
-      {:mqttx, "~> 0.13.0"},
-      {:thousand_island, "~> 1.4"},
-      {:tortoise311, "~> 0.12.1"}
+      {:phoenix_pubsub, "~> 2.4"},
+      {:mqttx, "~> 0.13"},
+      {:thousand_island, "~> 1.6"},
+      {:tortoise311, "~> 0.12"}
     ]
   end
 end

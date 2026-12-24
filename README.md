@@ -206,7 +206,7 @@ mix precommit
 
 Run the sensor's own suite and checks separately with `(cd sensors/domex_sensor && mix precommit)`.
 
-The DuskMoon Vize 10.1.15 Linux ARM64 binary requires glibc 2.43.
+The Linux ARM64 binary for the locked version of DuskMoon Vize requires glibc 2.43.
 Upstream specifies Ubuntu 26.04 as its supported native build environment
 ([platform decision](https://github.com/duskmoon-dev/duskmoon-bundler/issues/9#issuecomment-6396025627)).
 Use a compatible build host or container for `mix assets.build` and

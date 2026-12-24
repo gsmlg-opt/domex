@@ -33,23 +33,25 @@ defmodule DomexWeb.MixProject do
     [
       {:domex_core, in_umbrella: true},
       {:phoenix, "~> 1.8"},
-      {:phoenix_html, "~> 4.1"},
-      {:phoenix_live_reload, "~> 1.2", only: :dev},
+      {:phoenix_html, "~> 4.4"},
+      {:phoenix_live_reload, "~> 1.7", only: :dev},
       {:phoenix_live_view, "~> 1.2"},
-      {:lazy_html, ">= 0.1.0"},
+      {:lazy_html, "~> 0.1"},
       {:phoenix_live_dashboard, "~> 0.9"},
-      {:phoenix_duskmoon, "~> 10.0"},
-      {:duskmoon_hologram, "~> 10.0"},
-      {:duskmoon_bundler_runtime, "~> 10.0"},
-      {:duskmoon_bundler, "~> 10.0", runtime: Mix.env() != :prod},
-      {:telemetry_metrics, "~> 1.0"},
-      {:telemetry_poller, "~> 1.0"},
-      {:gettext, "~> 1.0"},
-      {:jason, "~> 1.2"},
+      {:phoenix_duskmoon, "~> 10.1"},
+      # MDEx requires a parser for DuskMoon's Markdown component.
+      {:mdex_native, "~> 0.5"},
+      {:duskmoon_hologram, "~> 10.1"},
+      {:duskmoon_bundler_runtime, "~> 10.1"},
+      {:duskmoon_bundler, "~> 10.1", runtime: Mix.env() != :prod},
+      {:telemetry_metrics, "~> 1.2"},
+      {:telemetry_poller, "~> 1.3"},
+      {:gettext, "~> 1.1"},
+      {:jason, "~> 1.4"},
       {:dns_cluster, "~> 0.3"},
-      {:gaoxy_http, "~> 0.13"},
+      {:gaoxy_http, "~> 0.16"},
       # Phoenix requires Gaoxy's WebSockAdapter distribution for WebSocket upgrades.
-      {:websock_adapter, "~> 0.13", hex: :gaoxy_websock_adapter, override: true}
+      {:websock_adapter, "~> 0.16", hex: :gaoxy_websock_adapter, override: true}
     ]
   end
 

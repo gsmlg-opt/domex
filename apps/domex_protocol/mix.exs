@@ -23,7 +23,7 @@ defmodule DomexProtocol.MixProject do
 
   defp deps do
     [
-      {:jason, "~> 1.2"}
+      {:jason, "~> 1.4"}
     ]
   end
 end

@@ -24,8 +24,8 @@ defmodule DomexSensor.MixProject do
   defp deps do
     [
       {:domex_protocol, path: "../../apps/domex_protocol"},
-      {:jason, "~> 1.2"},
-      {:tortoise311, "~> 0.12.1"}
+      {:jason, "~> 1.4"},
+      {:tortoise311, "~> 0.12"}
     ]
   end
 
