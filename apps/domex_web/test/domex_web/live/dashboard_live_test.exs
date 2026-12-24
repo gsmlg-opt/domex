@@ -14,11 +14,13 @@ defmodule DomexWeb.DashboardLiveTest do
   end
 
   test "renders dashboard with title and action buttons", %{conn: conn} do
-    {:ok, _view, html} = live(conn, ~p"/")
-    assert html =~ "Domex"
-    assert html =~ "Local Hub"
-    assert html =~ "Discover"
-    assert html =~ "Add Device"
+    {:ok, view, _html} = live(conn, ~p"/")
+    assert has_element?(view, "header .appbar-brand", "Domex")
+    assert has_element?(view, "header", "Local Hub")
+    assert has_element?(view, "#btn-discover", "Discover")
+    assert has_element?(view, "#btn-add-device", "Add Device")
+    assert has_element?(view, "#btn-discover svg[data-icon='ui:search'][aria-hidden='true']")
+    assert has_element?(view, "#btn-add-device svg[data-icon='ui:add']")
   end
 
   test "real-time push updates via PubSub without polling", %{conn: conn} do
@@ -34,8 +36,20 @@ defmodule DomexWeb.DashboardLiveTest do
         port: 55443
       })
 
-    {:ok, view, html} = live(conn, ~p"/")
-    assert html =~ "Desk Study Lamp"
+    {:ok, view, _html} = live(conn, ~p"/")
+    assert has_element?(view, "svg[data-icon='ui:lightbulb'] ~ h2", "Lighting")
+
+    assert has_element?(
+             view,
+             "#light-#{id}:has(svg[data-icon='ui:lightbulb']) h3",
+             "Desk Study Lamp"
+           )
+
+    assert has_element?(
+             view,
+             "#light-#{id} span:has(svg[data-icon='ui:flame'])",
+             "Color Temperature"
+           )
 
     # Now broadcast a shadow update via PubSub
     updated_shadow = %Shadow{
@@ -74,11 +88,43 @@ defmodule DomexWeb.DashboardLiveTest do
         port: 6444
       })
 
-    {:ok, _view, html} = live(conn, ~p"/devices/#{id}")
-    assert html =~ "Master Bedroom AC"
-    assert html =~ "Operating Mode"
-    assert html =~ "Fan Speed"
-    assert html =~ "192.168.1.180:6444"
+    {:ok, dashboard, _html} = live(conn, ~p"/")
+
+    assert has_element?(
+             dashboard,
+             "svg[data-icon='ui:air-conditioner'] ~ h2",
+             "Climate & Heating"
+           )
+
+    {:ok, view, _html} =
+      dashboard
+      |> element("a[aria-label='Details for Master Bedroom AC']")
+      |> render_click()
+      |> follow_redirect(conn, ~p"/devices/#{id}")
+
+    assert has_element?(
+             view,
+             "#ac-#{id}:has(svg[data-icon='ui:air-conditioner']) h3",
+             "Master Bedroom AC"
+           )
+
+    assert has_element?(view, "#ac-#{id}", "Operating Mode")
+    assert has_element?(view, "#ac-#{id}", "Fan Speed")
+    assert has_element?(view, "#ac-#{id}", "192.168.1.180:6444")
+
+    for {mode, label, icon} <- [
+          {:cool, "Cool", "ui:snowflake"},
+          {:heat, "Heat", "ui:flame"},
+          {:auto, "Auto", "ui:sync"},
+          {:dry, "Dry", "ui:humidity"},
+          {:fan, "Fan", "ui:fan"}
+        ] do
+      button = "#ac-#{id} button[phx-value-mode='#{mode}']"
+      assert has_element?(view, "#{button}:has(svg[data-icon='#{icon}'])", label)
+    end
+
+    assert has_element?(view, "#btn-temp-inc-#{id}[aria-label] svg[data-icon='ui:add']")
+    assert has_element?(view, "#btn-temp-dec-#{id}[aria-label] svg[data-icon='ui:minus']")
 
     Domex.remove_device(id)
   end
@@ -89,7 +135,16 @@ defmodule DomexWeb.DashboardLiveTest do
     assert has_element?(view, "#btn-discover")
     render_click(element(view, "#btn-discover"))
 
-    assert render(view) =~ "Discovery sweep broadcasted to local network"
+    assert has_element?(
+             view,
+             "#flash-group el-dm-alert",
+             "Discovery sweep broadcasted to local network"
+           )
+
+    assert has_element?(
+             view,
+             "#flash-group el-dm-alert > svg[slot='icon'][data-icon='ui:info-circle']"
+           )
   end
 
   test "clicking Add Device button opens and closes the add device modal", %{conn: conn} do
@@ -101,7 +156,7 @@ defmodule DomexWeb.DashboardLiveTest do
     render_click(element(view, "#btn-add-device"))
 
     assert has_element?(view, "#add-device-form")
-    assert has_element?(view, "#btn-modal-close")
+    assert has_element?(view, "#btn-modal-close[aria-label] svg[data-icon='ui:close']")
     assert has_element?(view, "#btn-modal-cancel")
     assert has_element?(view, "#btn-modal-submit")
 

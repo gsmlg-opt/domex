@@ -3,8 +3,7 @@ defmodule DomexWeb.Components.GenericSwitch do
   Generic switch and smart plug component using DuskMoon UI.
   """
 
-  use Phoenix.Component
-  use PhoenixDuskmoon.Component
+  use DomexWeb, :html
 
   attr :shadow, Domex.Device.Shadow, required: true
   attr :target, :any, default: nil
@@ -21,7 +20,7 @@ defmodule DomexWeb.Components.GenericSwitch do
               else: "bg-surface-container-high text-on-surface-variant"
             )
           ]}>
-            <.dm_mdi name="power" class="size-6" />
+            <.dm_icon name="ui:power" class="size-6" />
           </div>
           <div>
             <h3 class="font-bold text-lg leading-tight text-on-surface">{@shadow.name}</h3>

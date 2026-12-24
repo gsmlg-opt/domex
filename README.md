@@ -42,6 +42,8 @@ domex/
         └── MQTT telemetry and retained availability
 ```
 
+The interface and favicon use original DuskMoon UI icons by Duskmoon design / OpenAI. [Icon catalog](https://github.com/duskmoon-dev/design/tree/main/icons/ui) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+
 ---
 
 ## Getting Started

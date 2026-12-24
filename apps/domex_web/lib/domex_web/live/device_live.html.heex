@@ -7,7 +7,7 @@
           navigate={~p"/"}
           class="text-on-surface-variant hover:text-primary flex items-center gap-1"
         >
-          <.dm_mdi name="arrow-left" class="size-4" />
+          <.dm_icon name="ui:arrow-left" class="size-4" />
           <span>Dashboard</span>
         </.link>
         <span class="text-on-surface-variant">/</span>
@@ -23,7 +23,7 @@
         size="xs"
         class="gap-1"
       >
-        <.dm_mdi name="delete-outline" class="size-3.5" />
+        <.dm_icon name="ui:trash" class="size-3.5" />
         <span>Delete Device</span>
       </.dm_btn>
     </div>
@@ -43,7 +43,7 @@
     <!-- Connection & Diagnostic Info -->
     <.dm_card variant="bordered" class="p-5 space-y-4">
       <h3 class="font-bold text-sm text-on-surface flex items-center gap-1.5 uppercase tracking-wider">
-        <.dm_mdi name="information-outline" class="size-4 text-info" />
+        <.dm_icon name="ui:info-circle" class="size-4 text-info" />
         <span>Device Information</span>
       </h3>
 
@@ -104,7 +104,7 @@
     <%= if map_size(@shadow.properties) > 0 do %>
       <.dm_card variant="bordered" class="p-5 space-y-3">
         <h3 class="font-bold text-sm text-on-surface flex items-center gap-1.5 uppercase tracking-wider">
-          <.dm_mdi name="code-tags" class="size-4 text-primary" />
+          <.dm_icon name="ui:code" class="size-4 text-primary" />
           <span>Raw Device Properties</span>
         </h3>
 

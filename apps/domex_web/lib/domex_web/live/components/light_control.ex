@@ -3,8 +3,7 @@ defmodule DomexWeb.Components.LightControl do
   Light control component for brightness, color temperature, and RGB selection using DuskMoon UI.
   """
 
-  use Phoenix.Component
-  use PhoenixDuskmoon.Component
+  use DomexWeb, :html
 
   attr :shadow, Domex.Device.Shadow, required: true
   attr :target, :any, default: nil
@@ -12,7 +11,6 @@ defmodule DomexWeb.Components.LightControl do
   def light_control(assigns) do
     ~H"""
     <.dm_card id={"light-#{@shadow.id}"} variant="bordered" class="p-5 space-y-6">
-      <!-- Header & Power Toggle -->
       <div class="flex items-center justify-between">
         <div class="flex items-center space-x-3">
           <div class={[
@@ -22,7 +20,7 @@ defmodule DomexWeb.Components.LightControl do
               else: "bg-surface-container-high text-on-surface-variant"
             )
           ]}>
-            <.dm_mdi name="lightbulb-outline" class="size-6" />
+            <.dm_icon name="ui:lightbulb" class="size-6" />
           </div>
           <div>
             <h3 class="font-bold text-lg leading-tight text-on-surface">{@shadow.name}</h3>
@@ -59,7 +57,7 @@ defmodule DomexWeb.Components.LightControl do
       <div class="space-y-2">
         <div class="flex justify-between items-center text-sm font-medium">
           <span class="flex items-center gap-1.5 text-on-surface-variant">
-            <.dm_mdi name="white-balance-sunny" class="size-4" /> Brightness
+            <.dm_icon name="ui:sun" class="size-4" /> Brightness
           </span>
           <.dm_badge variant="secondary" size="xs">
             {to_string(@shadow.brightness || 100)}%
@@ -79,11 +77,10 @@ defmodule DomexWeb.Components.LightControl do
         </form>
       </div>
 
-      <!-- Color Temperature Slider -->
       <div class="space-y-2">
         <div class="flex justify-between items-center text-sm font-medium">
           <span class="flex items-center gap-1.5 text-on-surface-variant">
-            <.dm_mdi name="fire" class="size-4" /> Color Temperature
+            <.dm_icon name="ui:flame" class="size-4" /> Color Temperature
           </span>
           <.dm_badge variant="secondary" size="xs">
             {to_string(@shadow.color_temp || 4000)}K
@@ -111,7 +108,7 @@ defmodule DomexWeb.Components.LightControl do
       <!-- RGB Color Picker -->
       <div class="pt-2 border-t border-outline-variant flex items-center justify-between">
         <span class="text-sm font-medium text-on-surface-variant flex items-center gap-1.5">
-          <.dm_mdi name="palette" class="size-4" /> Accent Color
+          <.dm_icon name="ui:palette" class="size-4" /> Accent Color
         </span>
         <form
           phx-change="set_rgb"

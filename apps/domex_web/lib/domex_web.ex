@@ -88,6 +88,7 @@ defmodule DomexWeb do
       # DuskMoon UI components
       use PhoenixDuskmoon.Component
       use PhoenixDuskmoon.ArtComponent
+      import Duskmoon.Icons, only: [dm_icon: 1]
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS

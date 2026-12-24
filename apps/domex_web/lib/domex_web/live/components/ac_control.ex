@@ -3,18 +3,17 @@ defmodule DomexWeb.Components.AcControl do
   Air Conditioner / Climate control component using DuskMoon UI.
   """
 
-  use Phoenix.Component
-  use PhoenixDuskmoon.Component
+  use DomexWeb, :html
 
   attr :shadow, Domex.Device.Shadow, required: true
   attr :target, :any, default: nil
 
   @modes [
-    {:cool, "snowflake", "Cool"},
-    {:heat, "fire", "Heat"},
-    {:auto, "autorenew", "Auto"},
-    {:dry, "water-percent", "Dry"},
-    {:fan, "fan", "Fan"}
+    {:cool, "ui:snowflake", "Cool"},
+    {:heat, "ui:flame", "Heat"},
+    {:auto, "ui:sync", "Auto"},
+    {:dry, "ui:humidity", "Dry"},
+    {:fan, "ui:fan", "Fan"}
   ]
 
   @fan_speeds [
@@ -40,7 +39,7 @@ defmodule DomexWeb.Components.AcControl do
               else: "bg-surface-container-high text-on-surface-variant"
             )
           ]}>
-            <.dm_mdi name="air-conditioner" class="size-6" />
+            <.dm_icon name="ui:air-conditioner" class="size-6" />
           </div>
           <div>
             <h3 class="font-bold text-lg leading-tight text-on-surface">{@shadow.name}</h3>
@@ -78,6 +77,7 @@ defmodule DomexWeb.Components.AcControl do
         <!-- Decrement -->
         <.dm_btn
           id={"btn-temp-dec-#{@shadow.id}"}
+          aria-label="Decrease target temperature"
           phx-click="change_temp"
           phx-value-id={@shadow.id}
           phx-value-delta="-1"
@@ -87,7 +87,7 @@ defmodule DomexWeb.Components.AcControl do
           size="sm"
           shape="circle"
         >
-          <.dm_mdi name="minus" class="size-5" />
+          <.dm_icon name="ui:minus" class="size-5" />
         </.dm_btn>
 
         <!-- Temperature Display -->
@@ -97,7 +97,7 @@ defmodule DomexWeb.Components.AcControl do
           </div>
           <%= if @shadow.ac_temp do %>
             <div class="text-xs font-medium text-on-surface-variant mt-1 flex items-center justify-center gap-1">
-              <.dm_mdi name="home-outline" class="size-3.5" />
+              <.dm_icon name="ui:home" class="size-3.5" />
               <span>Room: {format_temp(@shadow.ac_temp)}°C</span>
             </div>
           <% end %>
@@ -106,6 +106,7 @@ defmodule DomexWeb.Components.AcControl do
         <!-- Increment -->
         <.dm_btn
           id={"btn-temp-inc-#{@shadow.id}"}
+          aria-label="Increase target temperature"
           phx-click="change_temp"
           phx-value-id={@shadow.id}
           phx-value-delta="1"
@@ -115,7 +116,7 @@ defmodule DomexWeb.Components.AcControl do
           size="sm"
           shape="circle"
         >
-          <.dm_mdi name="plus" class="size-5" />
+          <.dm_icon name="ui:add" class="size-5" />
         </.dm_btn>
       </div>
 
@@ -141,7 +142,7 @@ defmodule DomexWeb.Components.AcControl do
                 )
               ]}
             >
-              <.dm_mdi name={icon} class="size-4 mb-0.5" />
+              <.dm_icon name={icon} class="size-4 mb-0.5" />
               <span>{label}</span>
             </button>
           <% end %>
