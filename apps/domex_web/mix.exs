@@ -41,7 +41,7 @@ defmodule DomexWeb.MixProject do
       {:phoenix_duskmoon, "~> 10.1"},
       # MDEx requires a parser for DuskMoon's Markdown component.
       {:mdex_native, "~> 0.5"},
-      {:duskmoon_icons, "~> 2.8"},
+      {:duskmoon_icons, "~> 2.9"},
       {:duskmoon_hologram, "~> 10.1"},
       {:duskmoon_bundler_runtime, "~> 10.1"},
       {:duskmoon_bundler, "~> 10.1", runtime: Mix.env() != :prod},
