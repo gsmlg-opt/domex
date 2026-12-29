@@ -16,6 +16,12 @@ defmodule DomexWeb.DashboardLiveTest do
   test "renders dashboard with title and action buttons", %{conn: conn} do
     {:ok, view, _html} = live(conn, ~p"/")
     assert has_element?(view, "header .appbar-brand", "Domex")
+
+    assert has_element?(
+             view,
+             ".appbar-brand[href='/'] svg[data-icon='brand:domex'][aria-hidden='true']"
+           )
+
     assert has_element?(view, "header", "Local Hub")
     assert has_element?(view, "#btn-discover", "Discover")
     assert has_element?(view, "#btn-add-device", "Add Device")

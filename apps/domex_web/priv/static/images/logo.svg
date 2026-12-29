@@ -1,11 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
-  <!-- SPDX-License-Identifier: CC-BY-NC-ND-4.0 -->
-  <!-- Duskmoon design / OpenAI | https://github.com/duskmoon-dev/design/tree/main/icons/ui | https://creativecommons.org/licenses/by-nc-nd/4.0/ -->
-  <circle cx="12" cy="12" r="3"/>
-  <circle cx="12" cy="4.5" r="1.6"/>
-  <circle cx="19.5" cy="18" r="1.6"/>
-  <circle cx="4.5" cy="18" r="1.6"/>
-  <line x1="12" x2="12" y1="6.1" y2="9"/>
-  <line x1="14.4" x2="18.1" y1="13.8" y2="17"/>
-  <line x1="9.6" x2="5.9" y1="13.8" y2="17"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="none">
+  <path fill="#224568" stroke="none" fill-rule="evenodd" d="M4 26L32 4L60 26L54 33L32 16L10 33Z"/>
+  <path fill="#16875e" stroke="none" fill-rule="evenodd" d="M19 30L25 37A9 9 0 1 0 39 37L45 30A18 18 0 1 1 19 30Z"/>
+  <path fill="none" stroke="#16875e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M32 26V40"/>
 </svg>

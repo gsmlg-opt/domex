@@ -31,7 +31,7 @@ defmodule DomexWeb.Hologram.Layout do
         <header class="border-b border-outline-variant bg-surface-container">
           <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-5 sm:px-6 lg:px-8" aria-label="Main navigation">
             <a id="hologram-brand" href="/" class="flex items-center gap-3 font-bold tracking-tight transition-opacity hover:opacity-80">
-              <img src="/images/logo.svg" alt="" class="size-8 invert" />
+              <img src="/images/domex.reversed.svg" alt="" class="size-8" />
               <span class="text-xl">Domex</span>
               <span class="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">Local hub</span>
             </a>

@@ -20,7 +20,7 @@ defmodule DomexWeb.Layouts do
       <header class="appbar appbar-sticky appbar-primary px-4 sm:px-6">
         <div class="flex shrink-0 items-center gap-3">
           <a href={~p"/"} class="appbar-brand flex items-center gap-2 no-underline text-on-primary">
-            <.dm_icon name="ui:hub" class="size-7" />
+            <.dm_icon name="brand:domex" variant="mono" class="size-7" />
             <span class="appbar-title text-xl font-bold tracking-tight">Domex</span>
           </a>
           <.dm_badge variant="secondary" size="sm" pill class="font-medium">

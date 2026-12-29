@@ -42,7 +42,9 @@ domex/
         └── MQTT telemetry and retained availability
 ```
 
-The interface and favicon use original DuskMoon UI icons by Duskmoon design / OpenAI. [Icon catalog](https://github.com/duskmoon-dev/design/tree/main/icons/ui) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+Domex uses the `brand:domex` mark by Duskmoon design / OpenAI from `duskmoon_icons`. The navigation uses the monochrome and reversed variants, and the favicon uses the small variant. [Domex brand assets](https://github.com/duskmoon-dev/design/tree/8c4504acdd5dad9253b16e47ac16112e4639e4ba/icons/brands/domex) · [Brand policy](https://github.com/duskmoon-dev/design/blob/8c4504acdd5dad9253b16e47ac16112e4639e4ba/icons/POLICY-DRAFT.md#product-identities)
+
+The interface controls use original DuskMoon UI icons by Duskmoon design / OpenAI. [Icon catalog](https://github.com/duskmoon-dev/design/tree/main/icons/ui) · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 
 ---
 
